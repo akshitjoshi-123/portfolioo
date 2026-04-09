@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akshit Joshi | Software Engineer & Web Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+/* --- Core Variables --- */
+:root {
+  --bg-main: #050505;
+  --bg-secondary: #0f0f13;
+  --text-main: #ffffff;
+  --text-muted: #8b8b99;
+  --accent-1: #00ffcc;
+  --accent-2: #7000ff;
+  --accent-3: #ff0055;
+  --glass-bg: rgba(20, 20, 25, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.05);
+  --shadow: rgba(0, 0, 0, 0.8);
+}
+
+.light-mode {
+  --bg-main: #f0f2f5;
+  --bg-secondary: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --accent-1: #2563eb;
+  --accent-2: #ec4899;
+  --accent-3: #8b5cf6;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(0, 0, 0, 0.05);
+  --shadow: rgba(0, 0, 0, 0.1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+
+::selection { background: var(--accent-1); color: #000; }
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-main); }
+::-webkit-scrollbar-thumb { background: var(--accent-2); border-radius: 4px; }
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.7;
+  overflow-x: hidden;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* --- Interactive Trailing Cursor --- */
+.trail-dot {
+  position: fixed; top: 0; left: 0;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--accent-1);
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 15px var(--accent-1);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+/* --- Floating Parallax Orbs --- */
+.orb {
+  position: fixed; border-radius: 50%; filter: blur(80px); z-index: -1;
+  animation: floatOrb 15s infinite alternate ease-in-out;
+  opacity: 0.5; transition: all 0.8s ease;
+}
+.orb-1 { top: -10%; left: -10%; width: 50vw; height: 50vw; background: var(--accent-2); }
+.orb-2 { bottom: -20%; right: -10%; width: 60vw; height: 60vw; background: var(--accent-1); animation-delay: -5s; }
+.orb-3 { top: 40%; left: 40%; width: 30vw; height: 30vw; background: var(--accent-3); animation-duration: 20s; }
+
+@keyframes floatOrb {
+  0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+  100% { transform: translate(100px, 150px) scale(1.2) rotate(45deg); }
+}
+
+/* --- Theme Toggle --- */
+.theme-toggle {
+  position: fixed; top: 30px; right: 30px;
+  background: var(--glass-bg); backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border); color: var(--text-main);
+  width: 55px; height: 55px; border-radius: 50%;
+  display: flex; justify-content: center; align-items: center;
+  font-size: 1.3rem; z-index: 1000; box-shadow: 0 8px 32px var(--shadow);
+  transition: all 0.3s ease;
+}
+.theme-toggle:hover { transform: scale(1.1) rotate(180deg); border-color: var(--accent-1); color: var(--accent-1); }
+
+/* --- Layout --- */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 5vw; }
+section { padding: 120px 0; position: relative; z-index: 10; }
+
+.section-header { margin-bottom: 60px; display: flex; flex-direction: column; overflow: hidden;}
+.section-header h2 {
+  font-size: 3.5rem; font-weight: 800; text-transform: uppercase;
+  letter-spacing: -2px; color: transparent;
+  -webkit-text-stroke: 1px var(--text-main);
+  position: relative; display: inline-block;
+  transform: translateY(100%);
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.active .section-header h2 { transform: translateY(0); }
+
+.section-header h2::after {
+  content: ''; position: absolute; left: 0; bottom: 10px;
+  width: 0; height: 4px; background: var(--accent-1);
+  transition: width 1s ease 0.5s;
+}
+.reveal.active .section-header h2::after { width: 100px; }
+
+/* --- Hero Section & Glitch --- */
+.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+
+.glitch-wrapper { 
+  position: relative; 
+  font-size: clamp(3rem, 10vw, 7rem); 
+  font-weight: 800; 
+  line-height: 1; 
+  margin-bottom: 10px; 
+  text-transform: uppercase; 
+  letter-spacing: -3px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1s ease;
+}
+.reveal.active .glitch-wrapper { opacity: 1; transform: translateY(0); }
+
+.glitch { position: relative; color: var(--text-main); display: inline-block; }
+.glitch::before, .glitch::after {
+  content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: var(--bg-main); transition: background 0.5s;
+}
+.glitch::before {
+  left: 3px; text-shadow: -2px 0 var(--accent-3); clip: rect(24px, 550px, 90px, 0);
+  animation: glitch-anim 3s infinite linear alternate-reverse;
+}
+.glitch::after {
+  left: -3px; text-shadow: -2px 0 var(--accent-1); clip: rect(85px, 550px, 140px, 0);
+  animation: glitch-anim 2.5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+  0% { clip: rect(10px, 9999px, 31px, 0); transform: skew(0.5deg); }
+  5% { clip: rect(70px, 9999px, 92px, 0); transform: skew(0.5deg); }
+  10% { clip: rect(40px, 9999px, 50px, 0); transform: skew(-0.5deg); }
+  15% { clip: rect(100px, 9999px, 110px, 0); transform: skew(0.5deg); }
+  20% { clip: rect(20px, 9999px, 40px, 0); transform: skew(-0.5deg); }
+  25% { clip: rect(0px, 0px, 0px, 0); transform: skew(0deg); }
+  100% { clip: rect(0px, 0px, 0px, 0); transform: skew(0deg); }
+}
+
+.hero-role { 
+    display: inline-block; 
+    background: linear-gradient(90deg, var(--accent-1), var(--accent-2)); 
+    -webkit-background-clip: text; 
+    -webkit-text-fill-color: transparent; 
+    font-weight: 700;
+    font-family: 'Fira Code', monospace;
+    font-size: 1.5rem;
+    min-height: 1.5em;
+}
+
+.hero p { 
+    font-size: clamp(1.1rem, 2vw, 1.3rem); 
+    color: var(--text-muted); 
+    max-width: 600px; 
+    margin-bottom: 40px; 
+    margin-top: 20px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease 0.5s;
+}
+.reveal.active .hero p { opacity: 1; transform: translateY(0); }
+
+/* --- Button Styling --- */
+.btn-strike {
+  position: relative; display: inline-flex; align-items: center; gap: 10px;
+  padding: 16px 40px; background: transparent; color: var(--text-main);
+  border: 1px solid var(--glass-border); border-radius: 100px;
+  font-weight: 600; font-size: 1.1rem; text-decoration: none; overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); backdrop-filter: blur(10px);
+}
+.btn-strike::before {
+  content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, var(--accent-1), transparent);
+  transition: all 0.5s ease; z-index: -1;
+}
+.btn-strike:hover::before { left: 100%; }
+.btn-strike:hover { border-color: var(--accent-1); box-shadow: 0 0 30px rgba(0, 255, 204, 0.4); transform: translateY(-5px) scale(1.05); }
+
+/* --- Infinite Marquee --- */
+.marquee-container {
+  width: 100vw; margin-left: calc(-50vw + 50%); overflow: hidden;
+  padding: 40px 0; background: var(--bg-secondary);
+  border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border);
+}
+.marquee-content { display: flex; gap: 80px; white-space: nowrap; width: max-content; animation: scroll 30s linear infinite; }
+.tech-tag { 
+    font-family: 'Fira Code', monospace; 
+    font-size: 1.8rem; 
+    font-weight: 700; 
+    color: var(--text-muted); 
+    transition: 0.4s; 
+    opacity: 0.6;
+}
+.tech-tag:hover { color: var(--accent-1); text-shadow: 0 0 20px var(--accent-1); transform: scale(1.2) rotate(2deg); opacity: 1; }
+@keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+/* --- About & Code Window --- */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.about-text p { color: var(--text-muted); font-size: 1.15rem; margin-bottom: 24px; opacity: 0; transform: translateY(20px); transition: 0.8s ease; }
+.reveal.active .about-text p { opacity: 1; transform: translateY(0); }
+.reveal.active .about-text p:nth-child(2) { transition-delay: 0.2s; }
+.reveal.active .about-text p:nth-child(3) { transition-delay: 0.4s; }
+
+.code-window {
+  background: #0d0d12; border: 1px solid var(--glass-border); border-radius: 12px;
+  box-shadow: 0 25px 50px var(--shadow); position: relative; overflow: hidden;
+  transition: transform 0.6s ease;
+}
+.code-window:hover { transform: scale(1.02) rotate(-1deg); }
+.code-window::before {
+  content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+  background: conic-gradient(transparent, transparent, var(--accent-2), transparent, transparent);
+  animation: spin 6s linear infinite; z-index: 0; opacity: 0.3;
+}
+.code-content { position: relative; background: #0d0d12; margin: 2px; border-radius: 10px; z-index: 1; height: calc(100% - 4px); }
+.code-header { background: rgba(255,255,255,0.05); padding: 12px 20px; display: flex; gap: 8px; border-bottom: 1px solid var(--glass-border); }
+.code-dot { width: 12px; height: 12px; border-radius: 50%; }
+.code-dot.r { background: #ff5f56; } .code-dot.y { background: #ffbd2e; } .code-dot.g { background: #27c93f; }
+.code-body { padding: 30px; font-family: 'Fira Code', monospace; font-size: 0.95rem; color: #a1a1aa; }
+.code-body .keyword { color: #ff7b72; } .code-body .string { color: #a5d6ff; } .code-body .func { color: #d2a8ff; }
+
+/* --- Magic Cards --- */
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; }
+
+.magic-card {
+  position: relative; border-radius: 24px; padding: 2px; overflow: hidden;
+  box-shadow: 0 15px 35px var(--shadow); transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  opacity: 0; transform: translateY(40px);
+}
+.reveal.active .magic-card { opacity: 1; transform: translateY(0); }
+.reveal.active .magic-card:nth-child(1) { transition-delay: 0.1s; }
+.reveal.active .magic-card:nth-child(2) { transition-delay: 0.3s; }
+.reveal.active .magic-card:nth-child(3) { transition-delay: 0.5s; }
+
+.magic-card:hover { transform: translateY(-15px); z-index: 20; }
+.magic-card::before {
+  content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+  background: conic-gradient(transparent, var(--accent-1), transparent, var(--accent-2), transparent);
+  animation: spin 4s linear infinite; z-index: 0; opacity: 0; transition: opacity 0.3s;
+}
+.magic-card:hover::before { opacity: 1; }
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+.magic-card-inner {
+  position: relative; background: var(--bg-secondary); border-radius: 22px;
+  padding: 40px; height: 100%; z-index: 1; display: flex; flex-direction: column; justify-content: space-between;
+}
+.magic-card-inner h3 { font-size: 1.8rem; margin-bottom: 15px; color: var(--text-main); transition: color 0.3s; }
+.magic-card:hover h3 { color: var(--accent-1); }
+.proj-icon { font-size: 2.8rem; margin-bottom: 20px; transition: transform 0.5s ease; display: inline-block; background: linear-gradient(45deg, var(--accent-1), var(--accent-2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.magic-card:hover .proj-icon { transform: scale(1.2) rotate(-10deg); }
+
+/* --- Experience Timeline --- */
+.timeline { position: relative; padding-left: 30px; }
+.timeline::before { content: ''; position: absolute; left: 0; top: 0; width: 2px; height: 0; background: var(--accent-1); transition: height 2s ease; }
+.reveal.active .timeline::before { height: 100%; }
+
+.timeline-item { position: relative; margin-bottom: 50px; opacity: 0; transform: translateX(-20px); transition: 0.8s ease; }
+.reveal.active .timeline-item { opacity: 1; transform: translateX(0); }
+.reveal.active .timeline-item:nth-child(1) { transition-delay: 0.2s; }
+.reveal.active .timeline-item:nth-child(2) { transition-delay: 0.5s; }
+
+.timeline-item::before {
+  content: ''; position: absolute; left: -36px; top: 5px; width: 14px; height: 14px;
+  border-radius: 50%; background: var(--bg-main); border: 2px solid var(--accent-1);
+  box-shadow: 0 0 10px var(--accent-1); transition: 0.3s;
+}
+.timeline-item:hover::before { background: var(--accent-1); transform: scale(1.5); box-shadow: 0 0 20px var(--accent-1); }
+
+/* --- Footer --- */
+.footer-cta { text-align: center; padding: 120px 0; border-top: 1px solid var(--glass-border); margin-top: 50px; background: var(--bg-secondary); }
+.footer-cta h2 { font-size: clamp(2rem, 5vw, 4rem); font-weight: 800; margin-bottom: 40px; transform: scale(0.9); transition: 1s ease; }
+.reveal.active h2 { transform: scale(1); }
+
+.contact-links a {
+  display: flex; align-items: center; gap: 10px; padding: 15px 35px; border-radius: 100px;
+  background: transparent; color: var(--text-main); text-decoration: none; font-weight: 600;
+  border: 1px solid var(--glass-border); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.contact-links a:hover { background: var(--accent-1); color: #000; transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0, 255, 204, 0.3); }
+
+/* --- Reveal Base --- */
+.reveal { opacity: 0; transition: all 1s ease; }
+.reveal.active { opacity: 1; }
+
+@media (max-width: 900px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .glitch-wrapper { font-size: 3.5rem; }
+  .section-header h2 { font-size: 2.5rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<button id="theme-toggle" class="theme-toggle" aria-label="Toggle Light/Dark Mode">
+  <i class="fas fa-sun" id="theme-icon"></i>
+</button>
+
+<div class="container">
+  <section class="hero reveal">
+    <div class="glitch-wrapper">
+      <span class="glitch" data-text="Akshit Joshi">Akshit Joshi</span>
+    </div>
+    <div class="hero-role" id="typewriter"></div>
+    <p>I architect and build robust, scalable full-stack applications. Recent Computer Science graduate specializing in the MERN stack and Python.</p>
+    
+    <div>
+      <a href="#projects" class="btn-strike magnetic-target">
+        View Projects <i class="fas fa-arrow-down"></i>
+      </a>
+    </div>
+  </section>
+</div>
+
+<div class="marquee-container reveal">
+  <div class="marquee-content" id="marquee-content">
+    <span class="tech-tag">C++</span>
+    <span class="tech-tag">PYTHON</span>
+    <span class="tech-tag">REACT.JS</span>
+    <span class="tech-tag">NODE.JS</span>
+    <span class="tech-tag">EXPRESS</span>
+    <span class="tech-tag">MONGODB</span>
+    <span class="tech-tag">JAVASCRIPT</span>
+    <span class="tech-tag">GIT</span>
+  </div>
+</div>
+
+<div class="container">
+  <section id="about" class="reveal">
+    <div class="section-header"><h2>About Me</h2></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I am a <strong>Full Stack Developer</strong> bridging the gap between complex algorithms and seamless user interfaces. I hold a B.E. in Computer Science from Chandigarh University.</p>
+        <p>During my tenure at <strong>The Entrepreneurship Network</strong>, I worked on developing responsive web applications, integrating REST APIs, and improving performance. This experience locked in my understanding of production-level coding standards.</p>
+        <p>My core interest lies in <strong>AI-powered applications</strong>—engineering systems that don't just store data, but intelligently analyze and act upon it.</p>
+      </div>
+      
+      <div class="code-window">
+        <div class="code-content">
+          <div class="code-header">
+            <div class="code-dot r"></div><div class="code-dot y"></div><div class="code-dot g"></div>
+          </div>
+          <div class="code-body">
+<span class="keyword">#include</span> <span class="string">&lt;iostream&gt;</span><br>
+<span class="keyword">using namespace</span> std;<br><br>
+
+<span class="keyword">class</span> Engineer {<br>
+<span class="keyword">public</span>:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">void</span> <span class="func">deploy</span>() {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; <span class="string">"Optimizing MERN stack..."</span> &lt;&lt; endl;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; <span class="string">"Integrating Python AI logic."</span> &lt;&lt; endl;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+};<br><br>
+
+<span class="keyword">int</span> <span class="func">main</span>() {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Engineer akshit;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;akshit.deploy();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span> 0;<br>
+}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="reveal">
+    <div class="section-header"><h2>Featured Work</h2></div>
+    <div class="projects-grid">
+      <div class="magic-card">
+        <div class="magic-card-inner">
+          <div>
+            <i class="fas fa-shopping-bag proj-icon"></i>
+            <h3>E-Commerce Platform</h3>
+            <p>Full-stack MERN application with authentication, product management, cart system, and REST API integration. Designed to handle dynamic user interactions and scalable backend operations.</p>
+          </div>
+        </div>
+      </div>
+      <div class="magic-card">
+        <div class="magic-card-inner">
+          <div>
+            <i class="fas fa-brain proj-icon"></i>
+            <h3>AI Expense Tracker</h3>
+            <p>Smart expense tracking system with voice input capability and automatic categorization. Helps users analyze spending habits using intelligent logic.</p>
+          </div>
+        </div>
+      </div>
+      <div class="magic-card">
+        <div class="magic-card-inner">
+          <div>
+            <i class="fas fa-list-check proj-icon"></i>
+            <h3>Task Manager</h3>
+            <p>Interactive task management application with add, delete, and update functionality using JavaScript and DOM manipulation. Focused on real-time UI updates and usability.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="reveal">
+    <div class="section-header"><h2>Experience</h2></div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <span class="timeline-date">Nov 2025 – Feb 2026</span>
+        <h3 class="timeline-title">MERN Stack Developer Intern</h3>
+        <div class="timeline-company">The Entrepreneurship Network</div>
+        <p class="timeline-desc">Developed full-stack web applications using MongoDB, Express.js, React, and Node.js. Worked on API integration, UI responsiveness, and performance optimization while collaborating in a team environment.</p>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-date">Freelance</span>
+        <h3 class="timeline-title">Contract Web Developer</h3>
+        <div class="timeline-company">Independent Work</div>
+        <p class="timeline-desc">Worked as a contract-based web developer and successfully designed and deployed a live production website. Focused on responsive UI, performance optimization, and delivering client requirements within deadlines.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer class="footer-cta reveal">
+  <div class="container">
+    <h2>Let's engineer your next digital breakthrough.</h2>
+    <div class="contact-links">
+      <a href="mailto:akshitjoshi61@gmail.com" class="magnetic-target"><i class="fas fa-envelope"></i> Email</a>
+      <a href="https://github.com/akshitjoshi-123" target="_blank" class="magnetic-target"><i class="fab fa-github"></i> GitHub</a>
+      <a href="https://www.linkedin.com/in/akshit-joshi-05a104231" target="_blank" class="magnetic-target"><i class="fab fa-linkedin"></i> LinkedIn</a>
+      <a href="https://wa.me/918272849006" target="_blank" class="magnetic-target"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// 1. Interactive Trailing Cursor
+const dots = [];
+for (let i = 0; i < 12; i++) {
+  let dot = document.createElement('div');
+  dot.className = 'trail-dot';
+  document.body.appendChild(dot);
+  dots.push({ el: dot, x: 0, y: 0 });
+}
+
+let mouseX = 0, mouseY = 0;
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX; mouseY = e.clientY;
+});
+
+function animateTrail() {
+  let x = mouseX; let y = mouseY;
+  dots.forEach((dot, index) => {
+    let nextDot = dots[index + 1] || dots[0];
+    dot.x = x; dot.y = y;
+    dot.el.style.left = x + 'px';
+    dot.el.style.top = y + 'px';
+    dot.el.style.transform = `translate(-50%, -50%) scale(${(12 - index) / 12})`;
+    const computedStyle = getComputedStyle(document.body);
+    dot.el.style.backgroundColor = computedStyle.getPropertyValue(index % 2 === 0 ? '--accent-1' : '--accent-2');
+    x += (nextDot.x - x) * 0.35;
+    y += (nextDot.y - y) * 0.35;
+  });
+  requestAnimationFrame(animateTrail);
+}
+animateTrail();
+
+// 2. Typewriter Effect
+const textElement = document.getElementById('typewriter');
+const texts = ["Software Engineer", "Web Developer"];
+let textIndex = 0;
+let charIndex = 0;
+let isDeleting = false;
+
+function type() {
+  const currentText = texts[textIndex];
+  if (isDeleting) {
+    textElement.textContent = ` < ${currentText.substring(0, charIndex - 1)} />`;
+    charIndex--;
+  } else {
+    textElement.textContent = ` < ${currentText.substring(0, charIndex + 1)} />`;
+    charIndex++;
+  }
+
+  if (!isDeleting && charIndex === currentText.length) {
+    isDeleting = true;
+    setTimeout(type, 2000);
+  } else if (isDeleting && charIndex === 0) {
+    isDeleting = false;
+    textIndex = (textIndex + 1) % texts.length;
+    setTimeout(type, 500);
+  } else {
+    setTimeout(type, isDeleting ? 50 : 150);
+  }
+}
+type();
+
+// 3. Theme Toggle
+const themeToggle = document.getElementById('theme-toggle');
+const themeIcon = document.getElementById('theme-icon');
+themeToggle.addEventListener('click', () => {
+  document.body.classList.toggle('light-mode');
+  themeIcon.classList.toggle('fa-sun');
+  themeIcon.classList.toggle('fa-moon');
+});
+
+// 4. Duplicate Marquee
+const marqueeContent = document.getElementById('marquee-content');
+marqueeContent.innerHTML += marqueeContent.innerHTML;
+
+// 5. Scroll Reveal Intersection Observer
+const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('active');
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// 6. Magnetic Effect for targets
+document.querySelectorAll('.magnetic-target').forEach(btn => {
+    btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        btn.style.transform = `translate(${x * 0.3}px, ${y * 0.5}px)`;
+    });
+    btn.addEventListener('mouseleave', () => {
+        btn.style.transform = `translate(0px, 0px)`;
+    });
+});
+</script>
+
+</body>
+</html>
